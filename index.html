@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Slawa Kabanovic — Astrophysicist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --paper: #f8f6f1;
+    --accent: #2d5a7b;
+    --accent-light: #3a7ca5;
+    --muted: #6b6b7b;
+    --rule: #d4d0c8;
+    --highlight: #e8dcc8;
+    --glow: #f0e6d3;
+    --card-bg: #ffffff;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Source Sans 3', 'Segoe UI', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.7;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── Hero ─── */
+  .hero {
+    position: relative;
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #050510;
+  }
+
+  .hero-bg {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0.85;
+    filter: brightness(1.1) saturate(1.1);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(5, 5, 16, 0.15) 0%,
+      rgba(5, 5, 16, 0) 35%,
+      rgba(5, 5, 16, 0.2) 75%,
+      rgba(5, 5, 16, 0.7) 100%
+    );
+    z-index: 1;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 2rem;
+    animation: fadeUp 1.2s ease-out;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 0.3em;
+    text-shadow: 0 2px 16px rgba(0,0,0,0.4);
+  }
+
+  .hero .subtitle {
+    font-family: var(--sans);
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: rgba(255,255,255,0.92);
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 1.5em;
+    text-shadow: 0 1px 8px rgba(0,0,0,0.4);
+  }
+
+  .hero .tagline {
+    font-family: var(--serif);
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    color: rgba(255,255,255,0.88);
+    font-style: italic;
+    max-width: 720px;
+    margin: 0 auto;
+    text-shadow: 0 1px 12px rgba(0,0,0,0.4);
+  }
+
+  .image-credit {
+    font-family: var(--mono);
+    font-size: 0.55rem;
+    color: rgba(255,255,255,0.3);
+    position: absolute;
+    bottom: 0.6rem;
+    right: 1rem;
+    z-index: 3;
+    letter-spacing: 0.02em;
+    text-align: right;
+  }
+
+  /* ─── Navigation ─── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(248, 246, 241, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--rule);
+    padding: 0.8rem 2rem;
+    display: flex;
+    justify-content: center;
+    gap: 2.2rem;
+    flex-wrap: wrap;
+  }
+
+  nav a {
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0.3rem 0;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s ease;
+  }
+
+  nav a:hover, nav a.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  /* ─── Sections ─── */
+  section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+
+  h2 {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+  }
+
+  h3 { font-family: var(--serif); font-size: 1.4rem; font-weight: 600; color: var(--ink); margin: 1.6rem 0 0.6rem; }
+
+  p { margin-bottom: 1.2em; color: #3a3a4a; }
+
+  /* ─── About ─── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .portrait-frame {
+    width: 240px;
+    height: 300px;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+  }
+
+  .portrait-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+  }
+
+  .keywords {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .keyword {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    padding: 0.35rem 0.85rem;
+    background: var(--glow);
+    border: 1px solid var(--rule);
+    border-radius: 99px;
+    color: var(--accent);
+  }
+
+  /* ─── Research ─── */
+  .research-card {
+    background: var(--card-bg);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 2rem 2.5rem;
+    margin-bottom: 1.5rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .research-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0;
+    width: 4px; height: 100%;
+    background: linear-gradient(to bottom, var(--accent), var(--accent-light));
+    border-radius: 4px 0 0 4px;
+  }
+
+  .research-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.06);
+  }
+
+  .research-card h3 {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0 0 0.7rem;
+    color: var(--ink);
+  }
+
+  .research-card p { font-size: 0.95rem; }
+
+  /* ─── Highlighted publications ─── */
+  .highlight-pub {
+    background: var(--card-bg);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 1.4rem 1.8rem;
+    margin-bottom: 1.2rem;
+    transition: transform 0.3s ease;
+  }
+
+  .highlight-pub:hover { transform: translateX(3px); }
+
+  .highlight-pub .pub-title {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+    color: var(--ink);
+    line-height: 1.35;
+  }
+
+  .highlight-pub .pub-title a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .highlight-pub .pub-title a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .highlight-pub .pub-meta {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 0.6rem;
+  }
+
+  .highlight-pub .pub-takeaway {
+    font-size: 0.92rem;
+    color: #3a3a4a;
+    font-style: italic;
+    border-top: 1px dashed var(--rule);
+    padding-top: 0.7rem;
+    margin-top: 0.6rem;
+  }
+
+  /* ─── Publications list ─── */
+  .pub-list { list-style: none; }
+
+  .pub-item {
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .pub-year {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--accent);
+    padding-top: 0.25rem;
+  }
+
+  .pub-title {
+    font-family: var(--serif);
+    font-size: 1.12rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.25rem;
+    line-height: 1.4;
+  }
+
+  .pub-authors {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-bottom: 0.2rem;
+  }
+
+  .pub-journal {
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--muted);
+  }
+
+  .pub-links {
+    margin-top: 0.5rem;
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+
+  .pub-links a {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    text-decoration: none;
+    padding: 0.22rem 0.55rem;
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    transition: all 0.2s;
+  }
+
+  .pub-links a:hover {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  /* ─── Teaching / supervision ─── */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0 2rem;
+  }
+
+  .stat {
+    background: var(--card-bg);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 1.2rem;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-top: 0.4rem;
+  }
+
+  /* ─── CV Highlights ─── */
+  .timeline {
+    position: relative;
+    padding-left: 5.5rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 2rem;
+    top: 0;
+    width: 2px; height: 100%;
+    background: var(--rule);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-bottom: 2rem;
+  }
+
+  .timeline-logo {
+    position: absolute;
+    left: -4.5rem;
+    top: 0.1rem;
+    width: 4rem; height: 3rem;
+    background: var(--card-bg);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 0.4rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    transition: transform 0.3s ease;
+  }
+
+  .timeline-logo:hover { transform: scale(1.06); }
+
+  .timeline-logo img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+
+  .timeline-date {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--accent);
+    margin-bottom: 0.3rem;
+  }
+
+  .timeline-title {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+  }
+
+  .timeline-desc {
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+
+  /* ─── Contact ─── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .contact-card {
+    background: var(--card-bg);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 1.8rem;
+    text-align: center;
+    transition: transform 0.3s ease;
+  }
+
+  .contact-card:hover { transform: translateY(-3px); }
+
+  .contact-icon {
+    font-size: 1.8rem;
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+
+  .contact-card h4 {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .contact-card a {
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 0.9rem;
+    word-break: break-word;
+  }
+
+  .contact-card a:hover { text-decoration: underline; }
+
+  /* ─── Footer ─── */
+  footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  footer a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  /* ─── Responsive ─── */
+  @media (max-width: 700px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      text-align: center;
+    }
+    .portrait-frame { width: 200px; height: 250px; }
+    .keywords { justify-content: center; }
+    nav { gap: 1rem; }
+    .pub-item { grid-template-columns: 1fr; gap: 0.3rem; }
+    section { padding: 3rem 1.5rem; }
+  }
+
+  /* ─── Fade-in on scroll ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ HERO ═══════════ -->
+<header class="hero">
+  <img class="hero-bg" src="sofia-flight.jpg" alt="Sunset flight aboard SOFIA">
+  <div class="hero-content">
+    <h1>Dr. Slawa Kabanovic</h1>
+    <p class="subtitle">Astrophysicist</p>
+    <p class="tagline">How stellar feedback shapes the interstellar medium and drives galaxy evolution &mdash; combining multi-wavelength astronomical observations with novel statistical and machine-learning methods</p>
+  </div>
+  <p class="image-credit">SOFIA in flight at sunset · own photograph</p>
+</header>
+
+<!-- ═══════════ NAV ═══════════ -->
+<nav>
+  <a href="#about">About</a>
+  <a href="#research">Research</a>
+  <a href="#publications">Publications</a>
+  <a href="#cv">CV</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<!-- ═══════════ ABOUT ═══════════ -->
+<section id="about">
+  <span class="section-label">01 &mdash; About</span>
+  <h2>Postdoctoral Researcher in Astrophysics</h2>
+  <div class="about-grid">
+    <div class="portrait-frame reveal">
+      <img class="portrait-img" src="slawa-portrait.jpg" alt="Slawa Kabanovic next to SOFIA">
+    </div>
+    <div class="reveal">
+      <p>
+        I am a postdoctoral researcher at the Center for Astronomy of Heidelberg University,
+        working with the PHANGS team in the group of Dr. Kathryn Kreckel. My research investigates
+        how stellar feedback shapes the interstellar medium (ISM) and drives galaxy evolution.
+      </p>
+      <p>
+        I bring together three complementary strengths: <strong>multi-wavelength observational
+        expertise</strong> (SOFIA/upGREAT, JWST, IRAM 30 m, APEX), a deep understanding of the
+        <strong>multi-phase ISM</strong> and the role of stellar feedback in regulating its
+        structure and evolution, and a strong track record in <strong>astroinformatics</strong>,
+        having developed several numerical tools for the interpretation of complex, multi-scale
+        spectral datasets.
+      </p>
+      <p>
+        As PI of the SOFIA Orion-Legacy program (DLR-funded) and co-I of the SOFIA Legacy Program
+        FEEDBACK, I established a detailed understanding of feedback processes on resolved Galactic
+        scales. As a member of the PHANGS collaboration, I now extend this work to nearby galaxies
+        observed with JWST, bridging the gap between resolved Galactic ISM diagnostics and the
+        statistical study of feedback across diverse galaxy populations.
+      </p>
+      <div class="keywords">
+        <span class="keyword">Stellar Feedback</span>
+        <span class="keyword">Galaxy Evolution</span>
+        <span class="keyword">Multi-Phase ISM</span>
+        <span class="keyword">[CII] 158 &mu;m</span>
+        <span class="keyword">SOFIA/upGREAT</span>
+        <span class="keyword">PHANGS&ndash;JWST</span>
+        <span class="keyword">Radiative Transfer</span>
+        <span class="keyword">Persistent Homology</span>
+        <span class="keyword">Machine Learning</span>
+        <span class="keyword">FYST/CCAT</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ RESEARCH ═══════════ -->
+<section id="research">
+  <span class="section-label">02 &mdash; Research</span>
+  <h2>Research Areas</h2>
+
+  <div class="research-card reveal">
+    <h3>Stellar Feedback &amp; Galaxy Evolution</h3>
+    <p>
+      Massive stars inject energy and momentum into their surroundings through radiation, winds,
+      and supernovae, evacuating cavities and sweeping up dense shells that can both trigger and
+      suppress star formation. Using SOFIA/upGREAT [C II] observations from the FEEDBACK Legacy
+      Program, my group has shown that wind-driven bubbles trigger star formation on timescales
+      as short as ~0.1 Myr while simultaneously dispersing the natal molecular clouds &mdash;
+      establishing positive and negative feedback as competing processes. With JWST observations
+      from PHANGS, I now extend this work to entire nearby galaxies, characterising
+      feedback-driven structures across diverse galactic environments.
+    </p>
+  </div>
+
+  <div class="research-card reveal">
+    <h3>The Multi-Phase ISM &amp; Cloud Assembly</h3>
+    <p>
+      Molecular clouds form through the interaction of converging atomic streams, leaving residual
+      cold atomic envelopes that surround the newly formed clouds. These envelopes carry substantial
+      mass yet remain largely invisible in emission, betraying their presence through self-absorption
+      in [C II], CO, and H I. To disentangle the multi-phase ISM along the line of sight, I developed
+      an <em>N</em>-layer radiative transfer model that solves spectrally resolved for multiple
+      components simultaneously, recovering the temperature, optical depth, and column density of
+      each layer.
+    </p>
+  </div>
+
+  <div class="research-card reveal">
+    <h3>Astroinformatics &amp; Method Development</h3>
+    <p>
+      I develop numerical and statistical methods for the analysis of spectral data cubes,
+      integrated into my open-source Python toolkit <code style="font-family: var(--mono); font-size: 0.9em;">astrokit</code>.
+      The toolkit bundles a growing collection of methods I have built over the years, including
+      an <em>N</em>-layer radiative transfer model that disentangles the multi-phase ISM along the
+      line of sight, a Gaussian Mixture Model framework that clusters spectra by shape, and a
+      procedure to reconstruct the three-dimensional UV radiation field from a stellar census.
+      Looking ahead, I aim to develop new numerical and statistical techniques tailored to the
+      data volumes of FYST/CCAT and SKA-era surveys.
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════ PUBLICATIONS ═══════════ -->
+<section id="publications">
+  <span class="section-label">03 &mdash; Publications</span>
+  <h2>Selected Publications</h2>
+  <p>Five papers tracing the molecular-cloud lifecycle &mdash; from assembly through stellar feedback to dispersal.</p>
+
+  <div class="highlight-pub reveal">
+    <div class="pub-title"><a href="https://www.nature.com/articles/s41550-023-01901-5">Ionized carbon as a tracer of the assembly of interstellar clouds</a></div>
+    <div class="pub-meta">Schneider, Bonne, Bontemps, <strong>Kabanovic</strong>, et al. &middot; <em>Nature Astronomy</em>, 7, 546 (2023)</div>
+    <div class="pub-takeaway">Direct observational evidence that molecular clouds in Cygnus X assemble through the interaction of converging atomic flows, traced jointly in [C II] and H I. Cloud assembly proceeds on ~1 Myr timescales — an order of magnitude faster than quasi-static formation — supporting a dynamic cloud-formation scenario.</div>
+  </div>
+
+  <div class="highlight-pub reveal">
+    <div class="pub-title"><a href="https://www.aanda.org/articles/aa/full_html/2022/03/aa42575-21/aa42575-21.html">Self-absorption in [C II], <sup>12</sup>CO, and H I in RCW 120: Building up a geometrical and physical model of the region</a></div>
+    <div class="pub-meta"><strong>Kabanovic</strong>, Schneider, Ossenkopf-Okada, et al. &middot; <em>A&amp;A</em>, 659, A36 (2022)</div>
+    <div class="pub-takeaway">All three lines ([C II], <sup>12</sup>CO, H I) suffer strong self-absorption around RCW 120, originating from a mostly cold atomic cloud enveloping the molecular cloud — likely a remnant of the cloud's formation from atomic streams. The paper introduces the methodological framework that makes this kind of analysis tractable for entire spectral data cubes: an automated <em>N</em>-layer multi-component radiative transfer fitting procedure, combined with Gaussian Mixture Models (GMM) for the unsupervised clustering of velocity-resolved spectra. Together they form a new toolset for the multi-phase ISM that is broadly applicable beyond the present case.</div>
+  </div>
+
+  <div class="highlight-pub reveal">
+    <div class="pub-title"><a href="https://www.science.org/doi/10.1126/sciadv.abe9511">Stellar feedback and triggered star formation in the prototypical bubble RCW 120</a></div>
+    <div class="pub-meta">Luisi, Anderson, Schneider, Simon, <strong>Kabanovic</strong>, et al. &middot; <em>Science Advances</em>, 7, eabe9511 (2021)</div>
+    <div class="pub-takeaway">First science result from the SOFIA Legacy Program FEEDBACK. The [C II] shell expanding at ~15 km s<sup>-1</sup> is stellar-wind driven and triggers a new generation of star formation on timescales below 0.15 Myr — an order of magnitude faster than previously thought. Demonstrates that stellar wind energy is converted efficiently into the kinetic energy of the expanding bubble.</div>
+  </div>
+
+  <div class="highlight-pub reveal">
+    <div class="pub-title"><a href="https://www.aanda.org/articles/aa/full_html/2023/11/aa47721-23/aa47721-23.html">The SOFIA FEEDBACK [C II] Legacy Survey: Rapid molecular cloud dispersal in RCW 79</a></div>
+    <div class="pub-meta">Bonne, <strong>Kabanovic</strong>, Schneider, Zavagno, et al. &middot; <em>A&amp;A</em>, 679, L5 (2023)</div>
+    <div class="pub-takeaway">Stellar feedback rapidly disperses the natal molecular cloud. The [C II] line reveals high-velocity gas escaping the cloud through low-pressure holes and chimneys, alongside a fragmented expanding shell, leading to a cloud erosion timescale below 5 Myr. Together with the simultaneous compression and triggered star formation, this establishes positive and negative feedback as competing processes operating on overlapping timescales.</div>
+  </div>
+
+  <div class="highlight-pub reveal">
+    <div class="pub-title"><a href="https://www.aanda.org/articles/aa/full_html/2025/05/aa53445-24/aa53445-24.html">[C II]-deficit caused by self-absorption in an ionised carbon-filled bubble in RCW 79</a></div>
+    <div class="pub-meta">Keilmann, Dannhauer, <strong>Kabanovic</strong>, Schneider, et al. &middot; <em>A&amp;A</em>, 697, L2 (2025)</div>
+    <div class="pub-takeaway">Discovery of a Galactic [C II] bubble caught at a very early evolutionary stage, still filled with ionised carbon. By applying the two-layer radiative transfer model, the missing [C II] flux is reconstructed, showing that self-absorption alone can explain the long-standing [C II] deficit observed in the [C II]-vs-FIR relation — with potential implications for extragalactic scales.</div>
+  </div>
+
+  <p style="margin-top: 2.5rem;">
+    My complete list of peer-reviewed publications and ongoing work is maintained on
+    Google Scholar and on the NASA Astrophysics Data System (ADS).
+  </p>
+
+  <div class="contact-grid" style="margin-top: 1.5rem;">
+    <div class="contact-card reveal">
+      <span class="contact-icon">&#128301;</span>
+      <h4>Google Scholar</h4>
+      <a href="https://scholar.google.com/citations?user=p-DqVBwAAAAJ&amp;hl=en">View profile</a>
+    </div>
+    <div class="contact-card reveal">
+      <span class="contact-icon">&#128196;</span>
+      <h4>ADS</h4>
+      <a href="https://ui.adsabs.harvard.edu/search/fq=%7B!type%3Daqp%20v%3D%24fq_database%7D&amp;fq_database=(database%3Aastronomy%20OR%20database%3Aphysics)&amp;q=%20author%3A%22Kabanovic%22&amp;sort=date%20desc%2C%20bibcode%20desc&amp;p_=0">View library</a>
+    </div>
+    <div class="contact-card reveal">
+      <span class="contact-icon">&#128279;</span>
+      <h4>ORCID</h4>
+      <a href="https://orcid.org/0000-0002-2207-9982">0000-0002-2207-9982</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CV ═══════════ -->
+<section id="cv">
+  <span class="section-label">04 &mdash; CV Highlights</span>
+  <h2>Academic Path</h2>
+
+  <div class="timeline">
+    <div class="timeline-item reveal">
+      <div class="timeline-logo"><img src="logos/heidelberg.png" alt="Heidelberg University"></div>
+      <div class="timeline-date">2025 &ndash; present</div>
+      <div class="timeline-title">Postdoc &mdash; PHANGS Team</div>
+      <div class="timeline-desc">Zentrum f&uuml;r Astronomie der Universit&auml;t Heidelberg, Astronomisches Rechen-Institut &middot; Stellar Feedback in Nearby Galaxies</div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-logo"><img src="logos/dlr.png" alt="DLR"></div>
+      <div class="timeline-date">2023 &ndash; 2025</div>
+      <div class="timeline-title">Postdoc &mdash; Project Lead, SOFIA Orion-Legacy</div>
+      <div class="timeline-desc">DLR Grant (~200 k EUR) &middot; University of Cologne &middot; Observational and Experimental Astronomy &amp; Astrophysics</div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-logo"><img src="logos/cologne.png" alt="University of Cologne"></div>
+      <div class="timeline-date">2017 &ndash; 2023</div>
+      <div class="timeline-title">Ph.D. in Physics</div>
+      <div class="timeline-desc">University of Cologne &middot; Thesis: <em>The interstellar medium revealed by the [C II], CO and H I lines</em></div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-logo"><img src="logos/nasa.png" alt="NASA"></div>
+      <div class="timeline-date">2017 &ndash; 2022</div>
+      <div class="timeline-title">Observer &mdash; SOFIA/GREAT</div>
+      <div class="timeline-desc">~60 flights as on-board observer &middot; NASA/DLR &middot; Science Instrument Team</div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-logo"><img src="logos/georgia-tech.png" alt="Georgia Tech"></div>
+      <div class="timeline-date">2016 &ndash; 2017</div>
+      <div class="timeline-title">Research Fellowship</div>
+      <div class="timeline-desc">Georgia Institute of Technology (USA) &middot; Magnetospheres in the Outer Solar System</div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-logo"><img src="logos/cologne.png" alt="University of Cologne"></div>
+      <div class="timeline-date">2012 &ndash; 2015</div>
+      <div class="timeline-title">M.Sc. in Physics</div>
+      <div class="timeline-desc">University of Cologne &middot; Deutschlandstipendium &middot; Thesis: <em>Stellar Wind Interaction with Exoplanet Atmospheres</em></div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-logo"><img src="logos/osaka.png" alt="Osaka University"></div>
+      <div class="timeline-date">2013 &ndash; 2014</div>
+      <div class="timeline-title">FrontierLab@OsakaU &mdash; Student Exchange</div>
+      <div class="timeline-desc">Osaka University (Japan) &middot; Laser Astrophysics Group &middot; DAAD Scholarship</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CONTACT ═══════════ -->
+<section id="contact">
+  <span class="section-label">05 &mdash; Contact</span>
+  <h2>Get in Touch</h2>
+  <p>Feel free to reach out about research collaborations, observing proposals, or potential student projects.</p>
+
+  <div class="contact-grid">
+    <div class="contact-card reveal">
+      <span class="contact-icon">&#9993;</span>
+      <h4>Email</h4>
+      <a href="mailto:slawa.kabanovic@uni-heidelberg.de">slawa.kabanovic@uni-heidelberg.de</a>
+    </div>
+    <div class="contact-card reveal">
+      <span class="contact-icon">&#128218;</span>
+      <h4>ResearchGate</h4>
+      <a href="https://www.researchgate.net/profile/Slawa-Kabanovic">View profile</a>
+    </div>
+    <div class="contact-card reveal">
+      <span class="contact-icon">&#128100;</span>
+      <h4>LinkedIn</h4>
+      <a href="https://www.linkedin.com/in/slawa-kabanovic-6331b8328/">Connect</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <p>&copy; 2026 Dr. Slawa Kabanovic</p>
+  <p style="margin-top: 0.5rem;">Zentrum f&uuml;r Astronomie der Universit&auml;t Heidelberg &middot; Astronomisches Rechen-Institut<br>M&ouml;nchhofstr. 12&ndash;14 &middot; 69120 Heidelberg</p>
+</footer>
+
+<!-- ═══════════ SCRIPTS ═══════════ -->
+<script>
+const observer = new IntersectionObserver(
+  (entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  },
+  { threshold: 0.15 }
+);
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+const sections = document.querySelectorAll('section');
+const navLinks = document.querySelectorAll('nav a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 200) current = s.getAttribute('id');
+  });
+  navLinks.forEach(a => {
+    a.classList.remove('active');
+    if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+  });
+});
+</script>
+
+</body>
+</html>
